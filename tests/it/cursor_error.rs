@@ -237,11 +237,6 @@ async fn queries_after_format_clause_error() {
         }
 
         // `fetch_bytes()` returns the data in the format that the query sets.
-        if crate::uses_tcp() {
-            // The native TCP transport supports only the Native and RowBinary formats.
-            continue;
-        }
-
         let bytes = client
             .query(&query)
             .fetch_bytes(format)
